@@ -20,7 +20,6 @@ export default function Mission() {
           <ol className="task-list">
             {TASKS.map((t, i) => <li key={t} style={{ '--d': `${0.2 + i * 0.15}s` }}><span>{i + 1}</span>{t}</li>)}
           </ol>
-          <p className="mission-foot">Share your most surprising find in the next class. The best detective wins bragging rights! 🏆</p>
         </div>
       </div>
 

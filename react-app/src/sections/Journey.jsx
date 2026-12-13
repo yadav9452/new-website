@@ -49,7 +49,7 @@ const DbScene = () => (
   </div>
 );
 const BackScene = () => (
-  <div className="sc sc-net back">
+  <div className="sc sc-net sc-return">
     <div className="sc-route"><span>📱</span><div className="sc-wire"><span className="sc-pkt">📦</span></div><span>🖥️</span></div>
     <pre className="sc-json">{'[ "Nike boots ₹2,499",\n  "Puma boots ₹1,999" ]'}</pre>
   </div>
@@ -77,8 +77,8 @@ export default function Journey() {
   const ref = useRef(null);
   const [open, setOpen] = useState([]);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 65%', 'end 55%'] });
-  const top = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
-  const spin = useTransform(scrollYProgress, [0, 1], [0, 720]);
+  // the track is as tall as the rail, so y: 0%→100% moves the packet top→bottom using only transforms
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
   const toggle = i => setOpen(o => (o.includes(i) ? o.filter(x => x !== i) : [...o, i]));
 
   return (
@@ -91,7 +91,7 @@ export default function Journey() {
       <div className="timeline" ref={ref}>
         <div className="tl-rail" aria-hidden="true">
           <motion.div className="tl-fill" style={{ scaleY: scrollYProgress }} />
-          <motion.span className="tl-packet" style={{ top, rotate: spin }}>📦</motion.span>
+          <motion.div className="tl-track" style={{ y }}><span className="tl-packet">📦</span></motion.div>
         </div>
         {STEPS.map(([icon, t, d, c, Scene, caption], i) => (
           <div key={t} className={`tl-step ${i % 2 ? 'right' : 'left'}`} data-reveal>
